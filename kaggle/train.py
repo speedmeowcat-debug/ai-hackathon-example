@@ -45,6 +45,13 @@ def encode(tok, messages: list[dict], max_len: int) -> dict | None:
     return {"input_ids": ids, "labels": [-100] * len(p_ids) + t_ids}
 
 
+def safe_eval(model, loader, device, label: str) -> None:
+    try:
+        print(f"{label}: {evaluate(model, loader, device):.4f}", flush=True)
+    except Exception as e:  # оценка вспомогательная — обучение из-за неё не прерываем
+        print(f"{label}: пропущено ({type(e).__name__}: {e})", flush=True)
+
+
 def collate(batch: list[dict], pad_id: int) -> dict:
     n = max(len(b["input_ids"]) for b in batch)
     ids = torch.full((len(batch), n), pad_id, dtype=torch.long)
@@ -137,7 +144,7 @@ def main() -> None:
                             weight_decay=0.0)
     sched = get_cosine_schedule_with_warmup(opt, int(0.05 * total_steps), total_steps)
 
-    print(f"val loss до обучения: {evaluate(model, val_loader, device):.4f}")
+    safe_eval(model, val_loader, device, "val loss до обучения")
     step, micro, t0 = 0, 0, time.time()
     model.train()
     while step < total_steps:
@@ -156,14 +163,13 @@ def main() -> None:
             if step % 10 == 0 or step == 1:
                 print(f"step {step}/{total_steps} loss {loss.item() * args.grad_accum:.4f} "
                       f"lr {sched.get_last_lr()[0]:.2e} {time.time() - t0:.0f}s", flush=True)
-            if step % max(1, steps_per_epoch // 2) == 0:
-                print(f"  val loss: {evaluate(model, val_loader, device):.4f}", flush=True)
+            if step % max(1, steps_per_epoch // 2) == 0 and step < total_steps:
+                safe_eval(model, val_loader, device, "  val loss")
             if step >= total_steps:
                 break
-    print(f"val loss после обучения: {evaluate(model, val_loader, device):.4f}")
-
     out = Path(args.out)
-    model.save_pretrained(out / "lora")
+    model.save_pretrained(out / "lora")  # сохраняем до финальной оценки, чтобы её сбой не потерял веса
+    safe_eval(model, val_loader, device, "val loss после обучения")
     merged = model.merge_and_unload()
     merged.config.use_cache = True
     merged = merged.to(torch.float32 if dtype == torch.float32 else dtype)
