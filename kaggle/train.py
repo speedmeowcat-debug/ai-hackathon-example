@@ -87,6 +87,9 @@ def main() -> None:
     ap.add_argument("--max-len", type=int, default=1024)
     ap.add_argument("--max-steps", type=int, default=0, help="для смоук-теста; 0 = по эпохам")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--limit", type=int, default=0, help="взять первые N train-примеров (после перемешивания); 0 = все")
+    ap.add_argument("--val-limit", type=int, default=0, help="ограничить val; 0 = весь")
+    ap.add_argument("--no-grad-ckpt", action="store_true", help="без gradient checkpointing (быстрее, больше памяти)")
     args = ap.parse_args()
 
     random.seed(args.seed)
@@ -107,13 +110,19 @@ def main() -> None:
     data = Path(args.data)
     train = [e for e in (encode(tok, x["messages"], args.max_len) for x in load_jsonl(data / "train.jsonl")) if e]
     val = [e for e in (encode(tok, x["messages"], args.max_len) for x in load_jsonl(data / "val.jsonl")) if e]
+    if args.limit:
+        random.Random(args.seed).shuffle(train)
+        train = train[: args.limit]
+    if args.val_limit:
+        val = val[: args.val_limit]
     lens = sorted(len(e["input_ids"]) for e in train)
     print(f"train={len(train)} val={len(val)} len median={lens[len(lens)//2]} max={lens[-1]}")
 
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(device)
     model.config.use_cache = False
-    model.gradient_checkpointing_enable()
-    model.enable_input_require_grads()
+    if not args.no_grad_ckpt:
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(
         r=args.rank, lora_alpha=args.alpha, lora_dropout=args.dropout,
         target_modules=TARGET_MODULES, task_type="CAUSAL_LM"))
