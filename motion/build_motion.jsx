@@ -267,7 +267,7 @@
     txt(c, "AI for Education", { s: 30, f: F_SEMI, p: [1840, 108], j: "r", t: 0.55, dy: 30, bl: 6, per: 0.02 });
 
     txt(c, "Команда Ertis Devs представляет", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 240], t: 0.8, dy: 40, per: 0.015 });
-    txt(c, "ИИ-репетитор на локальной модели", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 296], t: 0.95, dy: 40, per: 0.015 });
+    txt(c, "ИИ-репетитор по четырём предметам", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 296], t: 0.95, dy: 40, per: 0.015 });
 
     txt(c, "ERTIS DEVS", { s: 176, tr: -35, p: [70, 790], t: 1.15, dy: 150, bl: 18, per: 0.045, d: 0.9 });
     txt(c, "ИИ-РЕПЕТИТОР", { s: 176, tr: -35, c: C.yellow, p: [70, 940], t: 1.5, dy: 150, bl: 18, per: 0.035, d: 0.9 });
@@ -304,14 +304,14 @@
   // S2 — что делает репетитор (11 с)
   // =====================================================================
   function s2(c) {
-    kicker(c, "01 — ЧТО МЫ СДЕЛАЛИ", C.yellow);
+    kicker(c, "01 — МАТЕМАТИКА", C.yellow);
     txt(c, "Репетитор который", { s: 96, tr: -30, p: [120, 330], t: 0.3, dy: 100, bl: 14, per: 0.022 });
     txt(c, "не называет ответ", { s: 96, tr: -30, c: C.yellow, p: [120, 440], t: 0.55, dy: 100, bl: 14, per: 0.025 });
     var hl = rect(c, "highlight", 860, 10, C.yellow, [124, 470], "l"); drawX(hl, 1.2, 0.9);
 
     var card = rect(c, "student card", 640, 420, C.white, [440, 780], "c", 28);
     var kids = [];
-    kids.push(txt(c, "ОТВЕТ УЧЕНИКА", { s: 24, f: F_SEMI, c: C.mid, tr: 120, p: [170, 640], t: 1.7, dy: 24, bl: 4, per: 0.015 }));
+    kids.push(txt(c, "МАТЕМАТИКА — ОТВЕТ УЧЕНИКА", { s: 24, f: F_SEMI, c: C.mid, tr: 120, p: [170, 640], t: 1.7, dy: 24, bl: 4, per: 0.015 }));
     kids.push(txt(c, "1/3 + 1/4 = ?", { s: 66, c: C.navy, tr: -20, p: [170, 735], t: 1.9, dy: 50, per: 0.03 }));
     kids.push(txt(c, "2/7", { s: 130, c: C.red, tr: -20, p: [170, 900], t: 2.3, dy: 80, per: 0.06, d: 0.8 }));
     kids.push(txt(c, "типичная ошибка", { s: 28, f: F_SEMI, c: C.red, p: [430, 885], t: 3.1, dy: 20, bl: 4, per: 0.015 }));
@@ -348,28 +348,72 @@
   }
 
   // =====================================================================
-  // S3 — всё локально (9 с), белый фон
+  // Сцены предметов: карточка ученика + JSON-ответ модели (6,5 с)
   // =====================================================================
-  function s3(c) {
-    fullBg(c, C.white);
-    kicker(c, "02 — ВСЁ ЛОКАЛЬНО", C.blue);
-    txt(c, "Наша модель на CPU", { s: 104, tr: -30, c: C.blue, p: [120, 340], t: 0.3, dy: 100, bl: 14, per: 0.03 });
-    txt(c, "Без сети и без GPU", { s: 104, tr: -30, c: C.navy, p: [120, 455], t: 0.55, dy: 100, bl: 14, per: 0.03 });
-    var tiles = [
-      { to: 800, suf: "M", a: "параметров", b: "база Qwen и наш LoRA" },
-      { to: 8, suf: " ГБ", a: "оперативной памяти", b: "лимит контейнера" },
-      { to: 4, suf: " CPU", a: "ядра на инференс", b: "llama cpp без GPU" },
-      { to: 43, suf: "", a: "токенов в секунду", b: "Q8_0 на 4 потоках" }
+  function subjectScene(c, o) {
+    if (o.bg) fullBg(c, o.bg);
+    if (o.grid) dotGrid(c, C.lilac, 9, 48);
+    kicker(c, o.kick, C.yellow);
+    txt(c, o.h1, { s: 96, tr: -30, p: [120, 330], t: 0.2, dy: 100, bl: 14, per: 0.025 });
+    txt(c, o.h2, { s: 96, tr: -30, c: C.yellow, p: [120, 440], t: 0.35, dy: 100, bl: 14, per: 0.02 });
+
+    var card = rect(c, "student card", 640, 420, C.white, [440, 780], "c", 28);
+    var kids = [];
+    kids.push(txt(c, o.label, { s: 24, f: F_SEMI, c: C.mid, tr: 120, p: [170, 640], t: 1.0, dy: 24, bl: 4, per: 0.012 }));
+    kids.push(txt(c, o.task, { s: o.taskS || 66, c: C.navy, tr: -20, p: [170, 725], t: 1.15, dy: 50, per: 0.025 }));
+    kids.push(txt(c, o.sub, { s: 26, f: F_SEMI, c: C.mid, p: [172, 772], t: 1.3, dy: 20, bl: 4, per: 0.01 }));
+    kids.push(txt(c, o.ans, { s: o.ansS || 120, c: C.red, tr: -20, p: [170, 900], t: 1.5, dy: 80, per: 0.04, d: 0.7 }));
+    kids.push(txt(c, "типичная ошибка", { s: 26, f: F_SEMI, c: C.red, p: [172, 956], t: 2.2, dy: 20, bl: 4, per: 0.012 }));
+    var strike = line(c, "strike", 160, 862, 160 + o.strikeW, 842, C.red, 10);
+    kids.push(strike.layer);
+    kf(strike.trimEnd, [[2.0, 0], [2.35, 100]], [30, 80]);
+    parentAll(kids, card);
+    rise(card, 0.7, 120, 0.85);
+
+    var jc = rect(c, "tutor card", 980, 490, o.jc || C.navy, [1320, 785], "c", 28);
+    var lines = [
+      ["\"diagnosis\":", C.yellow], ["\"" + o.diag + "\"", C.white], ["\"hint_steps\": [", C.yellow],
+      ["  1  " + o.h[0], C.white], ["  2  " + o.h[1], C.white], ["  3  " + o.h[2] + " ]", C.white],
+      ["\"check_question\":", C.yellow], ["\"" + o.chk + "\"", C.lilac]
     ];
-    for (var i = 0; i < tiles.length; i++) {
-      var x = 120 + i * 440, t0 = 1.0 + i * 0.18, tl = tiles[i];
-      var ln = rect(c, "tile line " + i, 380, 6, C.blue, [x, 590], "l"); drawX(ln, t0, 0.9);
-      counter(c, { s: 132, tr: -30, c: C.blue, p: [x - 4, 760], t: t0 + 0.1, dy: 90, per: 0.04, from: 0, to: tl.to, suf: tl.suf, ct: t0 + 0.1, cd: 1.6 });
-      txt(c, tl.a, { s: 32, f: F_SEMI, c: C.navy, p: [x, 830], t: t0 + 0.35, dy: 30, bl: 6, per: 0.015 });
-      txt(c, tl.b, { s: 24, f: F_SEMI, c: C.mid, p: [x, 875], t: t0 + 0.45, dy: 24, bl: 4, per: 0.012 });
+    var tt = 2.3, ys = [640, 684, 742, 786, 830, 874, 932, 976], jk = [];
+    for (var i = 0; i < lines.length; i++) {
+      jk.push(txt(c, lines[i][0], { s: 27, f: F_MONO, c: lines[i][1], p: [868, ys[i]], t: tt, dy: 0, bl: 0, per: 0.01, d: 0.1 }));
+      tt += lines[i][0].length * 0.01 * 0.55 + 0.06;
     }
-    var dot = rect(c, "bullet", 16, 16, C.yellow, [128, 990], "c"); pop(dot, 3.8, 0.5, 140);
-    txt(c, "Q8_0 вместо Q4_K_M — казахские ответы не теряют качество", { s: 30, f: F_SEMI, c: C.navy, p: [152, 1001], t: 3.9, dy: 24, bl: 4, per: 0.01 });
+    jk.push(txt(c, "ОТВЕТ НАШЕЙ МОДЕЛИ — JSON", { s: 22, f: F_SEMI, c: C.mid, tr: 120, p: [868, 590], t: 2.1, dy: 20, bl: 4, per: 0.01 }));
+    parentAll(jk, jc);
+    rise(jc, 1.9, 120, 0.85);
+  }
+  function sPhys(c) {
+    subjectScene(c, {
+      bg: C.navy, grid: true, jc: C.deep, kick: "02 — ФИЗИКА", h1: "Физика", h2: "соединение резисторов",
+      label: "ФИЗИКА — ОТВЕТ УЧЕНИКА", task: "R общ = ?", sub: "4 и 12 Ом параллельно + 6 Ом",
+      ans: "22 Ом", strikeW: 360,
+      diag: "Сложил все резисторы как последовательные",
+      h: ["В параллели складывают обратные величины", "Найди сопротивление участка 4 и 12 Ом", "Прибавь 6 Ом — он стоит последовательно"],
+      chk: "Может ли параллельный участок быть больше 4 Ом?"
+    });
+  }
+  function sChem(c) {
+    subjectScene(c, {
+      kick: "03 — ХИМИЯ", h1: "Химия", h2: "массовая доля элемента",
+      label: "ХИМИЯ — ОТВЕТ УЧЕНИКА", task: "ω(O) в CaCO3 = ?", taskS: 56, sub: "M = 100 г/моль — ответ в процентах",
+      ans: "16%", strikeW: 250,
+      diag: "Взял массу одного атома O — а их в формуле три",
+      h: ["ω = n × Ar(O) / M(вещества)", "Посчитай атомы O с учётом индекса", "Умножь массу атома на их число"],
+      chk: "Сколько атомов O в одной формуле CaCO3?"
+    });
+  }
+  function sInf(c) {
+    subjectScene(c, {
+      bg: C.navy, grid: true, jc: C.deep, kick: "04 — ИНФОРМАТИКА", h1: "Информатика", h2: "дополнительный код",
+      label: "ИНФОРМАТИКА — ОТВЕТ УЧЕНИКА", task: "−11 → 8 бит", sub: "записать в дополнительном коде",
+      ans: "11110100", ansS: 92, strikeW: 470,
+      diag: "Записал обратный код и не прибавил единицу",
+      h: ["Запиши 11 в двоичной системе на 8 битах", "Инвертируй все биты", "Прибавь единицу — это и есть доп код"],
+      chk: "Твой код плюс 11 в двоичной — выйдет ноль?"
+    });
   }
 
   // =====================================================================
@@ -378,7 +422,7 @@
   function s4(c) {
     fullBg(c, C.navy);
     dotGrid(c, C.lilac, 9, 48);
-    kicker(c, "03 — НАШ ПАЙПЛАЙН", C.yellow);
+    kicker(c, "05 — НАШ ПАЙПЛАЙН", C.yellow);
     txt(c, "Своё дообучение", { s: 92, tr: -30, p: [120, 320], t: 0.3, dy: 100, bl: 14, per: 0.025 });
     txt(c, "от Kaggle до Docker", { s: 92, tr: -30, c: C.lilac, p: [120, 425], t: 0.5, dy: 100, bl: 14, per: 0.025 });
 
@@ -421,7 +465,7 @@
   // S5 — сервис (8 с)
   // =====================================================================
   function s5(c) {
-    kicker(c, "04 — СЕРВИС", C.yellow);
+    kicker(c, "06 — СЕРВИС", C.yellow);
     txt(c, "Четыре слоя защиты", { s: 96, tr: -30, p: [120, 330], t: 0.3, dy: 100, bl: 14, per: 0.025 });
     var items = [
       ["JSON-схема в llama-server", "ответ всегда валиден — от 2 до 4 шагов"],
@@ -444,7 +488,7 @@
   // =====================================================================
   function s6(c) {
     fullBg(c, C.white);
-    kicker(c, "05 — РЕЗУЛЬТАТ", C.blue);
+    kicker(c, "07 — РЕЗУЛЬТАТ", C.blue);
     var big = [[100, "%", "валидный JSON"], [0, "%", "утечек ответа"], [91, "", "у локального LLM-судьи"]];
     for (var i = 0; i < big.length; i++) {
       var x = 120 + i * 580, t0 = 0.3 + i * 0.2;
@@ -488,13 +532,15 @@
   // MAIN
   // =====================================================================
   var scenes = [
-    { n: "S1 Интро", d: 6, f: s1, bg: C.blue },
-    { n: "S2 Что мы сделали", d: 11, f: s2, bg: C.blue },
-    { n: "S3 Всё локально", d: 9, f: s3, bg: C.white },
-    { n: "S4 Пайплайн", d: 10, f: s4, bg: C.navy },
-    { n: "S5 Сервис", d: 8, f: s5, bg: C.blue },
-    { n: "S6 Результат", d: 10, f: s6, bg: C.white },
-    { n: "S7 Финал", d: 6, f: s7, bg: C.blue }
+    { n: "S1 Интро", d: 5, f: s1, bg: C.blue },
+    { n: "S2 Математика", d: 9, f: s2, bg: C.blue },
+    { n: "S3 Физика", d: 6.5, f: sPhys, bg: C.navy },
+    { n: "S4 Химия", d: 6.5, f: sChem, bg: C.blue },
+    { n: "S5 Информатика", d: 6.5, f: sInf, bg: C.navy },
+    { n: "S6 Пайплайн", d: 9, f: s4, bg: C.navy },
+    { n: "S7 Сервис", d: 7, f: s5, bg: C.blue },
+    { n: "S8 Результат", d: 7.5, f: s6, bg: C.white },
+    { n: "S9 Финал", d: 3, f: s7, bg: C.blue }
   ];
   var total = 0, si;
   for (si = 0; si < scenes.length; si++) total += scenes[si].d;
