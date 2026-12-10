@@ -1,8 +1,8 @@
 ﻿#target aftereffects
-// AI Hackathon 2026 — моушен-ролик 60 с, 1920×1080, 60 fps.
+// Ertis Devs — питч-ролик ИИ-репетитора 60 с, 1920×1080, 60 fps.
 // Запуск: After Effects → File → Scripts → Run Script File… → этот файл.
 // Скрипт создаёт новый проект, все композиции, ставит MAIN в очередь рендера
-// и сохраняет AI_Hackathon_2026.aep рядом с собой.
+// и сохраняет Ertis_Devs_pitch.aep рядом с собой.
 (function () {
   var FPS = 60, W = 1920, H = 1080;
 
@@ -32,7 +32,7 @@
   app.newProject();
   var proj = app.project;
   var root = File($.fileName).parent;
-  var bin = proj.items.addFolder("AI Hackathon 2026");
+  var bin = proj.items.addFolder("Ertis Devs pitch");
 
   function newComp(name, dur) {
     var c = proj.items.addComp(name, W, H, 1, dur, FPS);
@@ -262,22 +262,22 @@
   // =====================================================================
   function s1(c) {
     var top = rect(c, "line top", 1760, 2, C.white, [80, 140], "l"); drawX(top, 0.1, 1.1);
-    txt(c, "AI Hackathon", { s: 30, f: F_SEMI, p: [80, 108], t: 0.35, dy: 30, bl: 6, per: 0.02 });
-    txt(c, "Аудитория A-5", { s: 30, f: F_SEMI, p: [667, 108], t: 0.45, dy: 30, bl: 6, per: 0.02 });
-    txt(c, "9–11 декабря 2026", { s: 30, f: F_SEMI, p: [1840, 108], j: "r", t: 0.55, dy: 30, bl: 6, per: 0.02 });
+    txt(c, "Ertis Devs", { s: 30, f: F_SEMI, p: [80, 108], t: 0.35, dy: 30, bl: 6, per: 0.02 });
+    txt(c, "AI Hackathon 2026", { s: 30, f: F_SEMI, p: [667, 108], t: 0.45, dy: 30, bl: 6, per: 0.02 });
+    txt(c, "AI for Education", { s: 30, f: F_SEMI, p: [1840, 108], j: "r", t: 0.55, dy: 30, bl: 6, per: 0.02 });
 
-    txt(c, "Три дня командной работы", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 240], t: 0.8, dy: 40, per: 0.015 });
-    txt(c, "с искусственным интеллектом", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 296], t: 0.95, dy: 40, per: 0.015 });
+    txt(c, "Команда Ertis Devs представляет", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 240], t: 0.8, dy: 40, per: 0.015 });
+    txt(c, "ИИ-репетитор на локальной модели", { s: 42, f: F_SEMI, c: C.lilac, p: [80, 296], t: 0.95, dy: 40, per: 0.015 });
 
-    txt(c, "AI HACKATHON", { s: 176, tr: -35, p: [70, 790], t: 1.15, dy: 150, bl: 18, per: 0.04, d: 0.9 });
-    txt(c, "2026", { s: 176, tr: -35, c: C.yellow, p: [70, 940], t: 1.5, dy: 150, bl: 18, per: 0.06, d: 0.9 });
+    txt(c, "ERTIS DEVS", { s: 176, tr: -35, p: [70, 790], t: 1.15, dy: 150, bl: 18, per: 0.045, d: 0.9 });
+    txt(c, "ИИ-РЕПЕТИТОР", { s: 176, tr: -35, c: C.yellow, p: [70, 940], t: 1.5, dy: 150, bl: 18, per: 0.035, d: 0.9 });
 
     var bot = rect(c, "line bottom", 1760, 2, C.white, [80, 975], "l"); drawX(bot, 1.6, 1.1);
-    txt(c, "Собери команду", { s: 28, f: F_SEMI, p: [80, 1032], t: 2.0, dy: 30, bl: 6, per: 0.018 });
-    txt(c, "Обучи ИИ-репетитора", { s: 28, f: F_SEMI, p: [667, 1032], t: 2.1, dy: 30, bl: 6, per: 0.018 });
-    txt(c, "Защити перед жюри", { s: 28, f: F_SEMI, p: [1840, 1032], j: "r", t: 2.2, dy: 30, bl: 6, per: 0.018 });
+    txt(c, "Находит ошибку", { s: 28, f: F_SEMI, p: [80, 1032], t: 2.0, dy: 30, bl: 6, per: 0.018 });
+    txt(c, "Ведёт к решению", { s: 28, f: F_SEMI, p: [667, 1032], t: 2.1, dy: 30, bl: 6, per: 0.018 });
+    txt(c, "Не называет ответ", { s: 28, f: F_SEMI, p: [1840, 1032], j: "r", t: 2.2, dy: 30, bl: 6, per: 0.018 });
 
-    // лестница из кубов, как на баннере
+    // лестница из кубов
     var s = 82, cc = s * 0.866, O = [1470, 500];
     function iso(i, d, h) { return [O[0] + (i - d) * cc, O[1] + (i + d) * s / 2 - h * s]; }
     var rig = c.layers.addNull(); rig.name = "stairs rig";
@@ -301,15 +301,14 @@
   }
 
   // =====================================================================
-  // S2 — задача (10 с)
+  // S2 — что делает репетитор (11 с)
   // =====================================================================
   function s2(c) {
-    kicker(c, "01 — ЗАДАЧА", C.yellow);
-    txt(c, "ИИ-репетитор который", { s: 96, tr: -30, p: [120, 330], t: 0.3, dy: 100, bl: 14, per: 0.022 });
+    kicker(c, "01 — ЧТО МЫ СДЕЛАЛИ", C.yellow);
+    txt(c, "Репетитор который", { s: 96, tr: -30, p: [120, 330], t: 0.3, dy: 100, bl: 14, per: 0.022 });
     txt(c, "не называет ответ", { s: 96, tr: -30, c: C.yellow, p: [120, 440], t: 0.55, dy: 100, bl: 14, per: 0.025 });
-    var hl = rect(c, "highlight", 880, 10, C.yellow, [124, 470], "l"); drawX(hl, 1.2, 0.9);
+    var hl = rect(c, "highlight", 860, 10, C.yellow, [124, 470], "l"); drawX(hl, 1.2, 0.9);
 
-    // карточка ученика
     var card = rect(c, "student card", 640, 420, C.white, [440, 780], "c", 28);
     var kids = [];
     kids.push(txt(c, "ОТВЕТ УЧЕНИКА", { s: 24, f: F_SEMI, c: C.mid, tr: 120, p: [170, 640], t: 1.7, dy: 24, bl: 4, per: 0.015 }));
@@ -322,7 +321,6 @@
     parentAll(kids, card);
     rise(card, 1.3, 120, 0.9);
 
-    // карточка ответа репетитора — JSON печатается
     var jc = rect(c, "tutor card", 980, 490, C.navy, [1320, 785], "c", 28);
     var lines = [
       ["\"diagnosis\":", C.yellow],
@@ -339,62 +337,60 @@
       jk.push(txt(c, lines[i][0], { s: 27, f: F_MONO, c: lines[i][1], p: [868, ys[i]], t: tt, dy: 0, bl: 0, per: 0.014, d: 0.12 }));
       tt += lines[i][0].length * 0.014 * 0.55 + 0.08;
     }
-    var badge = txt(c, "ОТВЕТ РЕПЕТИТОРА — JSON", { s: 22, f: F_SEMI, c: C.mid, tr: 120, p: [868, 590], t: 3.5, dy: 20, bl: 4, per: 0.012 });
-    jk.push(badge);
+    jk.push(txt(c, "ОТВЕТ НАШЕЙ МОДЕЛИ — JSON", { s: 22, f: F_SEMI, c: C.mid, tr: 120, p: [868, 590], t: 3.5, dy: 20, bl: 4, per: 0.012 }));
     parentAll(jk, jc);
     rise(jc, 3.0, 120, 0.9);
 
-    // правило утечки
-    var chip = rect(c, "leak chip", 560, 70, C.red, [1560, 175], "c", 35);
-    var ct = txt(c, "УТЕЧКА ОТВЕТА = 0 БАЛЛОВ", { s: 28, c: C.white, j: "c", p: [1560, 185], tr: 40 });
+    var chip = rect(c, "leak chip", 560, 70, C.yellow, [1560, 175], "c", 35);
+    var ct = txt(c, "ВЕРНЫЙ ОТВЕТ НЕ НАЗВАН", { s: 28, c: C.navy, j: "c", p: [1560, 185], tr: 40 });
     ct.parent = chip;
-    pop(chip, 7.4, 0.6, 112);
+    pop(chip, 7.6, 0.6, 112);
   }
 
   // =====================================================================
-  // S3 — условия (8 с), белый фон
+  // S3 — всё локально (9 с), белый фон
   // =====================================================================
   function s3(c) {
     fullBg(c, C.white);
-    kicker(c, "02 — УСЛОВИЯ", C.blue);
-    txt(c, "Модель на CPU", { s: 104, tr: -30, c: C.blue, p: [120, 340], t: 0.3, dy: 100, bl: 14, per: 0.03 });
+    kicker(c, "02 — ВСЁ ЛОКАЛЬНО", C.blue);
+    txt(c, "Наша модель на CPU", { s: 104, tr: -30, c: C.blue, p: [120, 340], t: 0.3, dy: 100, bl: 14, per: 0.03 });
     txt(c, "Без сети и без GPU", { s: 104, tr: -30, c: C.navy, p: [120, 455], t: 0.55, dy: 100, bl: 14, per: 0.03 });
     var tiles = [
-      { from: 0, to: 800, dec: 0, suf: "M", a: "параметров", b: "базовая Qwen для всех" },
-      { from: 0, to: 8, dec: 0, suf: " ГБ", a: "оперативной памяти", b: "лимит Docker-контейнера" },
-      { from: 0, to: 4, dec: 0, suf: " CPU", a: "ядра на инференс", b: "llama cpp и один GGUF" },
-      { from: 0, to: 10, dec: 0, pre: "≤", suf: " с", a: "на ответ в среднем", b: "дольше — запись в ноль" }
+      { to: 800, suf: "M", a: "параметров", b: "база Qwen и наш LoRA" },
+      { to: 8, suf: " ГБ", a: "оперативной памяти", b: "лимит контейнера" },
+      { to: 4, suf: " CPU", a: "ядра на инференс", b: "llama cpp без GPU" },
+      { to: 43, suf: "", a: "токенов в секунду", b: "Q8_0 на 4 потоках" }
     ];
     for (var i = 0; i < tiles.length; i++) {
       var x = 120 + i * 440, t0 = 1.0 + i * 0.18, tl = tiles[i];
       var ln = rect(c, "tile line " + i, 380, 6, C.blue, [x, 590], "l"); drawX(ln, t0, 0.9);
-      counter(c, { s: 132, tr: -30, c: C.blue, p: [x - 4, 760], t: t0 + 0.1, dy: 90, per: 0.04, from: tl.from, to: tl.to, dec: tl.dec, pre: tl.pre, suf: tl.suf, ct: t0 + 0.1, cd: 1.6 });
+      counter(c, { s: 132, tr: -30, c: C.blue, p: [x - 4, 760], t: t0 + 0.1, dy: 90, per: 0.04, from: 0, to: tl.to, suf: tl.suf, ct: t0 + 0.1, cd: 1.6 });
       txt(c, tl.a, { s: 32, f: F_SEMI, c: C.navy, p: [x, 830], t: t0 + 0.35, dy: 30, bl: 6, per: 0.015 });
       txt(c, tl.b, { s: 24, f: F_SEMI, c: C.mid, p: [x, 875], t: t0 + 0.45, dy: 24, bl: 4, per: 0.012 });
     }
-    var dot = rect(c, "bullet", 16, 16, C.yellow, [128, 990], "c"); pop(dot, 3.6, 0.5, 140);
-    txt(c, "Главное правило: репетитор ведёт к решению но ответ не называет", { s: 30, f: F_SEMI, c: C.navy, p: [152, 1001], t: 3.7, dy: 24, bl: 4, per: 0.01 });
+    var dot = rect(c, "bullet", 16, 16, C.yellow, [128, 990], "c"); pop(dot, 3.8, 0.5, 140);
+    txt(c, "Q8_0 вместо Q4_K_M — казахские ответы не теряют качество", { s: 30, f: F_SEMI, c: C.navy, p: [152, 1001], t: 3.9, dy: 24, bl: 4, per: 0.01 });
   }
 
   // =====================================================================
-  // S4 — путь команды (9 с), тёмный фон
+  // S4 — наш пайплайн (10 с), тёмный фон
   // =====================================================================
   function s4(c) {
     fullBg(c, C.navy);
     dotGrid(c, C.lilac, 9, 48);
-    kicker(c, "03 — ПУТЬ КОМАНДЫ", C.yellow);
-    txt(c, "От ноутбука в Kaggle", { s: 92, tr: -30, p: [120, 320], t: 0.3, dy: 100, bl: 14, per: 0.025 });
-    txt(c, "до образа для жюри", { s: 92, tr: -30, c: C.lilac, p: [120, 425], t: 0.5, dy: 100, bl: 14, per: 0.025 });
+    kicker(c, "03 — НАШ ПАЙПЛАЙН", C.yellow);
+    txt(c, "Своё дообучение", { s: 92, tr: -30, p: [120, 320], t: 0.3, dy: 100, bl: 14, per: 0.025 });
+    txt(c, "от Kaggle до Docker", { s: 92, tr: -30, c: C.lilac, p: [120, 425], t: 0.5, dy: 100, bl: 14, per: 0.025 });
 
-    var X0 = 240, X1 = 1680, Y = 650, ta = 1.4, tb = 6.4;
+    var X0 = 240, X1 = 1680, Y = 650, ta = 1.4, tb = 6.9;
     var track = line(c, "track", X0, Y, X1, Y, C.lilac, 4, 25);
     kf(track.trimEnd, [[0.7, 0], [1.6, 100]], [25, 90]);
     var prog = line(c, "progress", X0, Y, X1, Y, C.yellow, 6);
     kfLin(prog.trimEnd, [[ta, 0], [tb, 100]]);
 
     var nodes = [
-      ["Kaggle", "GPU T4 × 2"], ["LoRA", "дообучение"], ["GGUF", "квантование"],
-      ["Docker", "8 ГБ и 4 CPU"], ["Бенч", "check csv → отчёт"]
+      ["Эталоны", "45 тем × 2 языка"], ["LoRA", "ранг 32 — 2 эпохи"], ["GGUF", "Q8_0 — llama cpp"],
+      ["Docker", "8 ГБ и 4 CPU"], ["Бенч", "100 записей"]
     ];
     for (var i = 0; i < nodes.length; i++) {
       var x = X0 + i * (X1 - X0) / 4, tn = ta + (tb - ta) * i / 4;
@@ -409,7 +405,6 @@
       txt(c, nodes[i][0], { s: 44, j: "c", tr: -10, p: [x, 750], t: tn, dy: 50, per: 0.03 });
       txt(c, nodes[i][1], { s: 26, f: F_SEMI, c: C.lilac, j: "c", p: [x, 795], t: tn + 0.12, dy: 24, bl: 4, per: 0.012 });
     }
-    // бегущая точка с ореолом
     var halo = circle(c, "halo", 70, C.yellow, [X0, Y]);
     T(halo, "op").setValue(25);
     T(halo, "scale").expression = "var k=100+Math.sin(time*9)*14; [k,k]";
@@ -419,133 +414,74 @@
     kf(T(halo, "op"), [[tb, 25], [tb + 0.5, 0]], [30, 60]);
     kf(T(head, "op"), [[tb, 100], [tb + 0.5, 0]], [30, 60]);
 
-    txt(c, "$ make docker-bench", { s: 34, f: F_MONO, c: C.yellow, j: "c", p: [960, 950], t: 6.7, dy: 0, bl: 0, per: 0.04, d: 0.1 });
+    txt(c, "$ make docker-bench", { s: 34, f: F_MONO, c: C.yellow, j: "c", p: [960, 950], t: 7.3, dy: 0, bl: 0, per: 0.04, d: 0.1 });
   }
 
   // =====================================================================
-  // S5 — данные (7 с)
+  // S5 — сервис (8 с)
   // =====================================================================
   function s5(c) {
-    kicker(c, "04 — ДАННЫЕ", C.yellow);
-    counter(c, { s: 230, tr: -40, p: [110, 470], t: 0.25, dy: 140, bl: 18, per: 0.05, d: 0.9, from: 0, to: 2000, ct: 0.3, cd: 1.8 });
-    txt(c, "задач для обучения", { s: 40, f: F_SEMI, c: C.lilac, p: [122, 540], t: 0.6, dy: 30, bl: 6, per: 0.015 });
-    counter(c, { s: 130, tr: -30, p: [114, 760], t: 0.7, dy: 100, per: 0.05, from: 0, to: 100, ct: 0.75, cd: 1.5 });
-    txt(c, "для проверки бенчем", { s: 36, f: F_SEMI, c: C.lilac, p: [122, 820], t: 1.0, dy: 30, bl: 6, per: 0.015 });
-    txt(c, "ЕНТ — 11 класс — первый курс вуза", { s: 30, f: F_SEMI, p: [122, 960], t: 1.4, dy: 24, bl: 6, per: 0.012 });
-
-    var subj = [["Математика", 519], ["Физика", 484], ["Химия", 491], ["Информатика", 506]];
-    for (var i = 0; i < subj.length; i++) {
-      var y = 300 + i * 120, t0 = 0.9 + i * 0.16;
-      txt(c, subj[i][0], { s: 34, f: F_SEMI, p: [1000, y], t: t0, dy: 30, bl: 6, per: 0.02 });
-      counter(c, { s: 34, f: F_MONO, c: C.yellow, j: "r", p: [1800, y], t: t0, dy: 30, bl: 6, from: 0, to: subj[i][1], ct: t0, cd: 1.4 });
-      var tr = rect(c, "track " + i, 800, 10, C.lilac, [1000, y + 34], "l"); T(tr, "op").setValue(25); drawX(tr, t0, 0.8);
-      var fl = rect(c, "bar " + i, 800 * subj[i][1] / 560, 10, C.white, [1000, y + 34], "l"); drawX(fl, t0 + 0.15, 1.4);
+    kicker(c, "04 — СЕРВИС", C.yellow);
+    txt(c, "Четыре слоя защиты", { s: 96, tr: -30, p: [120, 330], t: 0.3, dy: 100, bl: 14, per: 0.025 });
+    var items = [
+      ["JSON-схема в llama-server", "ответ всегда валиден — от 2 до 4 шагов"],
+      ["Вердикт в запросе", "сервис сам сверяет ответ ученика"],
+      ["Язык и утечки под контролем", "повтор генерации и запасной ответ"],
+      ["Без few-shot", "промпт короче вдвое и кэшируется"]
+    ];
+    for (var i = 0; i < items.length; i++) {
+      var y = 480 + i * 140, t0 = 1.0 + i * 0.35;
+      var sep = rect(c, "row line " + i, 1680, 2, C.lilac, [120, y - 62], "l");
+      T(sep, "op").setValue(40); drawX(sep, t0 - 0.1, 1.0);
+      txt(c, "0" + (i + 1), { s: 34, f: F_MONO, c: C.yellow, p: [120, y], t: t0, dy: 30, bl: 6 });
+      txt(c, items[i][0], { s: 48, tr: -15, p: [220, y], t: t0 + 0.05, dy: 50, per: 0.018 });
+      txt(c, items[i][1], { s: 30, f: F_SEMI, c: C.lilac, j: "r", p: [1800, y], t: t0 + 0.2, dy: 30, bl: 6, per: 0.012 });
     }
-    // языки
-    var ly = 820, tl = 2.2;
-    txt(c, "Русский — 993", { s: 30, f: F_SEMI, p: [1000, ly], t: tl, dy: 24, bl: 6, per: 0.015 });
-    txt(c, "Казахский — 1 007", { s: 30, f: F_SEMI, c: C.yellow, j: "r", p: [1800, ly], t: tl + 0.1, dy: 24, bl: 6, per: 0.015 });
-    var ru = rect(c, "ru", 800 * 0.4965 - 4, 26, C.lilac, [1000, ly + 44], "l"); drawX(ru, tl + 0.1, 1.0);
-    var kk = rect(c, "kk", 800 * 0.5035 - 4, 26, C.yellow, [1800, ly + 44], "l");
-    T(kk, "anchor").setValue([800 * 0.5035 - 4, 0]); drawX(kk, tl + 0.25, 1.0);
-    txt(c, "≈70% ответов учеников с ошибкой — 47 типов", { s: 26, f: F_SEMI, c: C.lilac, p: [1000, 960], t: tl + 0.6, dy: 24, bl: 4, per: 0.01 });
   }
 
   // =====================================================================
-  // S6 — оценка (8 с), белый фон
+  // S6 — результат (10 с), белый фон
   // =====================================================================
   function s6(c) {
     fullBg(c, C.white);
-    kicker(c, "05 — ОЦЕНКА", C.blue);
-    counter(c, { s: 170, tr: -40, c: C.blue, p: [112, 400], t: 0.2, dy: 120, bl: 16, per: 0.04, from: 0, to: 100, ct: 0.3, cd: 2.2, suf: " баллов" });
-
-    var segs = [
-      ["LLM-судья", 35, C.blue, C.white], ["Скорость", 15, C.mid, C.white], ["Полнота", 20, C.yellow, C.navy],
-      ["Тех решение", 15, C.navy, C.white], ["Питч", 15, C.lilac, C.navy]
-    ];
-    var X = 120, BW = 1680, Y = 620, x = X;
-    for (var i = 0; i < segs.length; i++) {
-      var w = BW * segs[i][1] / 100, t0 = 1.0 + i * 0.28;
-      var b = rect(c, "seg " + i, w - 6, 96, segs[i][2], [x, Y], "l"); drawX(b, t0, 0.8);
-      txt(c, String(segs[i][1]), { s: 48, c: segs[i][3], p: [x + 22, Y + 17], t: t0 + 0.25, dy: 30, per: 0.04 });
-      txt(c, segs[i][0], { s: 28, f: F_SEMI, c: C.navy, p: [x + 4, Y + 110], t: t0 + 0.3, dy: 24, bl: 4, per: 0.015 });
-      x += w;
+    kicker(c, "05 — РЕЗУЛЬТАТ", C.blue);
+    var big = [[100, "%", "валидный JSON"], [0, "%", "утечек ответа"], [91, "", "у локального LLM-судьи"]];
+    for (var i = 0; i < big.length; i++) {
+      var x = 120 + i * 580, t0 = 0.3 + i * 0.2;
+      counter(c, { s: 150, tr: -40, c: i == 2 ? C.navy : C.blue, p: [x - 6, 400], t: t0, dy: 110, bl: 16, per: 0.04, from: 0, to: big[i][0], suf: big[i][1], ct: t0, cd: 1.8 });
+      txt(c, big[i][2], { s: 32, f: F_SEMI, c: C.navy, p: [x, 460], t: t0 + 0.3, dy: 24, bl: 6, per: 0.015 });
     }
-    // скобки двух этапов
-    var b1 = rect(c, "bracket auto", 834, 3, C.navy, [120, 540], "l"); drawX(b1, 2.5, 0.9);
-    var b2 = rect(c, "bracket final", 834, 3, C.navy, [966, 540], "l"); drawX(b2, 2.7, 0.9);
-    txt(c, "АВТООЦЕНКА — 50", { s: 26, f: F_SEMI, c: C.navy, tr: 100, p: [120, 520], t: 2.6, dy: 20, bl: 4, per: 0.012 });
-    txt(c, "ФИНАЛ ЖЮРИ — 50", { s: 26, f: F_SEMI, c: C.navy, tr: 100, p: [980, 520], t: 2.8, dy: 20, bl: 4, per: 0.012 });
-
-    var div = rect(c, "divider", 4, 90, C.navy, [960, 842], "b"); drawY(div, 3.5, 0.6);
-    var chip = rect(c, "top10", 420, 76, C.yellow, [960, 880], "c", 38);
-    var ct = txt(c, "ТОП-10 → В ФИНАЛ", { s: 32, c: C.navy, j: "c", p: [960, 891], tr: 20 });
-    ct.parent = chip;
-    pop(chip, 3.9, 0.6, 112);
-    txt(c, "Утечка ответа или чужой язык или сломанный JSON — 0 за запись", { s: 28, f: F_SEMI, c: C.mid, j: "c", p: [960, 1000], t: 4.6, dy: 24, bl: 4, per: 0.008 });
+    var rows = [["Корректный JSON", 53, 100], ["Язык соблюдён", 51, 100], ["Оценка LLM-судьи", 83, 91]];
+    var BX = 640, BW = 1000;
+    for (i = 0; i < rows.length; i++) {
+      var y = 610 + i * 120, tr = 2.0 + i * 0.3;
+      txt(c, rows[i][0], { s: 32, f: F_SEMI, c: C.navy, p: [120, y + 12], t: tr, dy: 24, bl: 6, per: 0.015 });
+      var b0 = rect(c, "base " + i, BW * rows[i][1] / 100, 24, C.lilac, [BX, y - 16], "l"); drawX(b0, tr, 1.0);
+      var b1 = rect(c, "ours " + i, BW * rows[i][2] / 100, 24, C.blue, [BX, y + 16], "l"); drawX(b1, tr + 0.2, 1.2);
+      txt(c, String(rows[i][1]), { s: 24, f: F_MONO, c: C.mid, p: [BX + BW * rows[i][1] / 100 + 16, y - 7], t: tr + 0.7, dy: 0, bl: 4 });
+      txt(c, String(rows[i][2]), { s: 24, f: F_MONO, c: C.blue, p: [BX + BW * rows[i][2] / 100 + 16, y + 25], t: tr + 1.0, dy: 0, bl: 4 });
+    }
+    var lg0 = rect(c, "legend base", 22, 22, C.lilac, [131, 961], "c"); pop(lg0, 3.4, 0.5, 130);
+    txt(c, "базовая модель", { s: 26, f: F_SEMI, c: C.navy, p: [156, 970], t: 3.45, dy: 20, bl: 4, per: 0.012 });
+    var lg1 = rect(c, "legend ours", 22, 22, C.blue, [471, 961], "c"); pop(lg1, 3.55, 0.5, 130);
+    txt(c, "Ertis Devs после дообучения", { s: 26, f: F_SEMI, c: C.navy, p: [496, 970], t: 3.6, dy: 20, bl: 4, per: 0.012 });
+    txt(c, "проверочный набор из 100 записей — судья локальный и неофициальный", { s: 22, f: F_SEMI, c: C.mid, p: [120, 1030], t: 3.9, dy: 16, bl: 4, per: 0.006 });
   }
 
   // =====================================================================
-  // S7 — призы (6 с), тёмный фон
+  // S7 — финальная карточка (6 с)
   // =====================================================================
   function s7(c) {
-    fullBg(c, C.navy);
-    dotGrid(c, C.lilac, 9, 48);
-    kicker(c, "06 — ПРИЗОВОЙ ФОНД", C.yellow);
-    counter(c, { s: 180, tr: -40, c: C.yellow, p: [110, 410], t: 0.2, dy: 130, bl: 16, per: 0.035, from: 0, to: 1000000, ct: 0.25, cd: 2.0 });
-    txt(c, "тенге", { s: 64, c: C.white, tr: -10, p: [120, 500], t: 0.7, dy: 50, per: 0.04 });
-    txt(c, "Приз — команде целиком", { s: 36, f: F_SEMI, c: C.lilac, p: [120, 700], t: 1.6, dy: 30, bl: 6, per: 0.014 });
-    txt(c, "Награждение — 11 декабря", { s: 36, f: F_SEMI, c: C.lilac, p: [120, 752], t: 1.75, dy: 30, bl: 6, per: 0.014 });
-
-    var base = 1000, cw = 250;
-    var pod = [[2, 1150, 270, C.white, "300 000"], [1, 1430, 450, C.yellow, "500 000"], [3, 1710, 180, C.lilac, "200 000"]];
-    var order = [1, 0, 2];
-    for (var k = 0; k < 3; k++) {
-      var p = pod[order[k]], t0 = 1.0 + k * 0.22;
-      var col = rect(c, "podium " + p[0], cw, p[2], p[3], [p[1], base], "b");
-      var num = txt(c, String(p[0]), { s: 110, c: C.navy, j: "c", p: [p[1], base - p[2] + 120] });
-      num.parent = col;
-      drawY(col, t0, 0.9, 106);
-      txt(c, p[4] + " тг", { s: 42, j: "c", tr: -10, p: [p[1], base - p[2] - 28], t: t0 + 0.5, dy: 40, per: 0.03 });
-    }
-    var floor = rect(c, "floor", 900, 3, C.lilac, [1430, base], "c"); drawX(floor, 0.8, 0.9);
-  }
-
-  // =====================================================================
-  // S8 — таймлайн и финальная карточка (6 с)
-  // =====================================================================
-  function s8(c) {
-    var A = [], tx = 2.9;
-    A.push(kicker(c, "07 — ТАЙМЛАЙН", C.yellow));
-    var ln = line(c, "timeline", 200, 560, 1720, 560, C.white, 4);
-    kf(ln.trimEnd, [[0.2, 0], [1.5, 100]], [20, 85]);
-    A.push(ln.layer);
-    var ev = [["9 дек 15:00", "Старт"], ["10 дек 23:59", "Сдача решений"], ["11 дек 12:00", "10 финалистов"], ["11 дек 16:00", "Демо-день"]];
-    for (var i = 0; i < ev.length; i++) {
-      var x = 200 + i * (1520 / 3), t0 = 0.35 + i * 0.3;
-      var d = circle(c, "tdot " + i, 26, i == 1 ? C.yellow : C.white, [x, 560]); pop(d, t0, 0.5, 140); A.push(d);
-      if (i == 1) {
-        var ring = shape(c, "pulse", [x, 560]), g = grp(ring, "r");
-        addEllipse(g, 60); addStroke(g, C.yellow, 3);
-        T(ring, "scale").expression = "var p=((time-0.9)%1.1)/1.1; var k=60+p*140; [k,k]";
-        T(ring, "op").expression = "(time<0.9?0:100*(1-((time-0.9)%1.1)/1.1))*value/100";
-        A.push(ring);
-      }
-      A.push(txt(c, ev[i][0], { s: 46, j: "c", tr: -10, p: [x, 490], t: t0 + 0.05, dy: 50, per: 0.025 }));
-      A.push(txt(c, ev[i][1], { s: 30, f: F_SEMI, c: i == 1 ? C.yellow : C.lilac, j: "c", p: [x, 630], t: t0 + 0.15, dy: 24, bl: 6, per: 0.015 }));
-    }
-    for (i = 0; i < A.length; i++) exitUp(A[i], tx + i * 0.012, 0.45);
-
-    // финальная карточка
-    var t = 3.4;
+    var t = 0.25;
     var tl = rect(c, "end line top", 1760, 2, C.white, [960, 150], "c"); drawX(tl, t + 0.2, 1.1);
     var bl = rect(c, "end line bottom", 1760, 2, C.white, [960, 960], "c"); drawX(bl, t + 0.3, 1.1);
     var wc = wireCube(c, "end cube", 70, [960, 300], C.yellow, 7);
     pop(wc, t, 0.7, 120);
     T(wc, "pos").expression = "value + [0, Math.sin(time*2.1)*8]";
-    txt(c, "AI HACKATHON", { s: 190, tr: -35, j: "c", p: [960, 600], t: t + 0.1, dy: 150, bl: 18, per: 0.035, d: 0.9 });
-    txt(c, "2026", { s: 190, tr: -35, c: C.yellow, j: "c", p: [960, 780], t: t + 0.35, dy: 150, bl: 18, per: 0.06, d: 0.9 });
-    txt(c, "AI for Education — ИИ-репетитор на локальной модели", { s: 32, f: F_SEMI, c: C.lilac, j: "c", p: [960, 890], t: t + 0.7, dy: 24, bl: 6, per: 0.008 });
+    txt(c, "ERTIS DEVS", { s: 200, tr: -35, j: "c", p: [960, 600], t: t + 0.1, dy: 150, bl: 18, per: 0.045, d: 0.9 });
+    txt(c, "ИИ-РЕПЕТИТОР", { s: 140, tr: -30, c: C.yellow, j: "c", p: [960, 760], t: t + 0.35, dy: 130, bl: 18, per: 0.035, d: 0.9 });
+    txt(c, "AI Hackathon 2026 — AI for Education", { s: 32, f: F_SEMI, c: C.lilac, j: "c", p: [960, 850], t: t + 0.8, dy: 24, bl: 6, per: 0.01 });
+    txt(c, "Спасибо за внимание", { s: 30, f: F_SEMI, j: "c", p: [960, 1030], t: t + 1.3, dy: 24, bl: 6, per: 0.015 });
   }
 
   // =====================================================================
@@ -553,18 +489,17 @@
   // =====================================================================
   var scenes = [
     { n: "S1 Интро", d: 6, f: s1, bg: C.blue },
-    { n: "S2 Задача", d: 10, f: s2, bg: C.blue },
-    { n: "S3 Условия", d: 8, f: s3, bg: C.white },
-    { n: "S4 Путь команды", d: 9, f: s4, bg: C.navy },
-    { n: "S5 Данные", d: 7, f: s5, bg: C.blue },
-    { n: "S6 Оценка", d: 8, f: s6, bg: C.white },
-    { n: "S7 Призы", d: 6, f: s7, bg: C.navy },
-    { n: "S8 Финал", d: 6, f: s8, bg: C.blue }
+    { n: "S2 Что мы сделали", d: 11, f: s2, bg: C.blue },
+    { n: "S3 Всё локально", d: 9, f: s3, bg: C.white },
+    { n: "S4 Пайплайн", d: 10, f: s4, bg: C.navy },
+    { n: "S5 Сервис", d: 8, f: s5, bg: C.blue },
+    { n: "S6 Результат", d: 10, f: s6, bg: C.white },
+    { n: "S7 Финал", d: 6, f: s7, bg: C.blue }
   ];
   var total = 0, si;
   for (si = 0; si < scenes.length; si++) total += scenes[si].d;
 
-  var main = newComp("MAIN — AI Hackathon 2026", total);
+  var main = newComp("MAIN — Ertis Devs", total);
   var mbg = rect(main, "BG", W, H, C.blue, [W / 2, H / 2], "c"); mbg.motionBlur = false;
   dotGrid(main, C.white, 10, 48);
   for (si = 0; si < 16; si++) {
@@ -612,8 +547,8 @@
   var om = rq.outputModule(1);
   var tpls = ["H.264 - Match Render Settings - 40 Mbps", "H.264 - Match Render Settings - 15 Mbps"];
   for (var ti = 0; ti < tpls.length; ti++) { try { om.applyTemplate(tpls[ti]); break; } catch (e) {} }
-  om.file = new File(root.fsName + "/AI_Hackathon_2026_60fps.mp4");
-  proj.save(new File(root.fsName + "/AI_Hackathon_2026.aep"));
+  om.file = new File(root.fsName + "/Ertis_Devs_pitch_60fps.mp4");
+  proj.save(new File(root.fsName + "/Ertis_Devs_pitch.aep"));
   main.openInViewer();
   app.endSuppressDialogs(false);
 })();
