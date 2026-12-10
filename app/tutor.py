@@ -9,7 +9,8 @@
   1. few-shot: из train.csv берутся самые похожие задачи того же языка (и по возможности
      предмета и той же «верности» ответа ученика);
   2. генерация с JSON-схемой (грамматика llama.cpp) — формат всегда валиден;
-  3. проверка: язык записи, отсутствие утечки верного ответа; при провале — повтор
+  3. проверка: язык записи, отсутствие утечки верного ответа и мусора (иероглифы,
+     смесь алфавитов, английские слова вне условия); при провале — повтор
      с другой температурой (до MAX_ATTEMPTS раз);
   4. постобработка: чистка LaTeX, страховка от утечки, запасной ответ на нужном языке.
 """
@@ -67,6 +68,47 @@ def looks_kazakh(text: str) -> bool:
 
 def language_ok(ans: TutorAnswer, language: str) -> bool:
     return looks_kazakh(ans.text()) == (language == "kk")
+
+
+# Мусор, который маленькая модель иногда вставляет в текст: иероглифы, слова из смеси
+# кириллицы и латиницы («зener»), английские слова посреди русского/казахского текста.
+# Формулы, код и обозначения не трогаем: латиница из условия задачи и короткие
+# обозначения (x, sin, log, pH, Kc, mol…) разрешены.
+_CJK = re.compile(r"[぀-ヿ㐀-䶿一-鿿가-힯＀-￯]")
+_WORD = re.compile(r"[^\W\d_]+")
+_LATIN_OK = {
+    "sin", "cos", "tg", "ctg", "tan", "cot", "log", "lg", "ln", "lim", "max", "min", "mod",
+    "arcsin", "arccos", "arctg", "exp", "const", "def", "return", "else", "elif", "while",
+    "range", "print", "true", "false", "none", "and", "not", "for", "int", "len", "count",
+    "python", "bit", "bits", "byte", "ip", "mol", "kpa", "pa", "ph", "kc", "ka", "rc", "pv",
+    "nrt", "emf", "dna", "ok",
+}
+
+
+def _is_latin(word: str) -> bool:
+    return all("a" <= ch.lower() <= "z" for ch in word)
+
+
+def _is_cyrillic(word: str) -> bool:
+    return all("Ѐ" <= ch <= "ӿ" for ch in word)
+
+
+def looks_garbled(ans: TutorAnswer, row: dict) -> bool:
+    text = ans.text()
+    if _CJK.search(text):
+        return True
+    task_words = {w.lower() for w in _WORD.findall(row.get("task", ""))}
+    for word in _WORD.findall(text):
+        low = word.lower()
+        if _is_cyrillic(word) or low in task_words or low in _LATIN_OK:
+            continue
+        has_cyr = any("Ѐ" <= ch <= "ӿ" for ch in word)
+        has_lat = any("a" <= ch.lower() <= "z" or "À" <= ch <= "ɏ" for ch in word)
+        if has_cyr and has_lat:
+            return True                      # смесь кириллицы с латиницей или умлаутами
+        if _is_latin(word) and len(word) >= 4:
+            return True                      # английское слово, которого нет в условии
+    return False
 
 
 def student_is_right(row: dict) -> bool:
@@ -315,6 +357,10 @@ class Tutor:
         self.max_attempts = max(1, int(os.getenv("MAX_ATTEMPTS", "2")))
         self.index = FewshotIndex()
 
+    @staticmethod
+    def _rank(ans: TutorAnswer, row: dict) -> tuple[bool, bool]:
+        return language_ok(ans, row["language"]), not looks_garbled(ans, row)
+
     def answer(self, row: dict) -> tuple[TutorAnswer | None, str]:
         """Возвращает (разобранный ответ или None, сырой текст последней генерации)."""
         fewshot = self.index.pick(row, self.k)
@@ -324,11 +370,12 @@ class Tutor:
             parsed = parse_answer(raw)
             if parsed is None or not parsed.diagnosis or not parsed.hint_steps:
                 continue
-            if language_ok(parsed, row["language"]) and not has_leak(parsed, row):
+            if (language_ok(parsed, row["language"]) and not has_leak(parsed, row)
+                    and not looks_garbled(parsed, row)):
                 return parsed, raw
-            # запоминаем лучший кандидат: язык важнее, утечку потом закроет remove_leaks
-            if best is None or (language_ok(parsed, row["language"])
-                                and not language_ok(best, row["language"])):
+            # запоминаем лучший кандидат: язык важнее, потом отсутствие мусора;
+            # утечку потом закроет remove_leaks
+            if best is None or self._rank(parsed, row) > self._rank(best, row):
                 best = parsed
         if best is None:
             # модель не дала ответа — лучше осмысленный шаблон на нужном языке, чем пустота
