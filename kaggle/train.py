@@ -125,7 +125,8 @@ def main() -> None:
     lens = sorted(len(e["input_ids"]) for e in train)
     print(f"train={len(train)} val={len(val)} len median={lens[len(lens)//2]} max={lens[-1]}")
 
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(device)
+    # use_kernels=False: не подгружать ядра из HF Hub (на T4 они упираются в shared memory)
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, use_kernels=False).to(device)
     model.config.use_cache = False
     if not args.no_grad_ckpt:
         model.gradient_checkpointing_enable()
